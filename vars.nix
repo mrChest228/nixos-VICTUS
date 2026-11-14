@@ -9,4 +9,5 @@ rec { # For using attrs that was created in this file
     configPath = "/etc/nixos";
     
     timeZone = "Europe/Minsk";
+    generations = 3; # kept by gen clean / nh-clean; common defaults to 5
 }
