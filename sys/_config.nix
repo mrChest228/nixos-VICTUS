@@ -28,5 +28,5 @@
     
     i18n.defaultLocale = "en_US.UTF-8"; # Programs language
 
-    programs.gen.generations = 3; # a laptop: small disk, rollbacks are rare
+    nh.keep = 3; # a laptop: small disk, rollbacks are rare
 }
