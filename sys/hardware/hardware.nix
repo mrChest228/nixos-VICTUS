@@ -4,7 +4,7 @@
         (com + /sys/hardware/nvidia-prime.nix)
         (com + /sys/hardware/power.nix)
     ];
-    system.stateVersion = "26.05";
+    system.stateVersion = vars.stateVersion;
     # Motherboard drivers
     boot.kernelModules = [ "hp_wmi" "wmi_bmof" ];
 }
