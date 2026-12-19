@@ -2,6 +2,7 @@
     imports = lib.get [
         (com + /sys/options/...)
         (com + /sys)
+        (com + /sys/nixos)
         (com + /sys/config)
         ./hardware
         ./.
