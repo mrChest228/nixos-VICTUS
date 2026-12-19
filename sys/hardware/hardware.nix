@@ -1,10 +1,10 @@
-{ config, lib, com, pkgs, vars, self, ... }: {
-    imports = map (name: com.hardware.${name}) [
-        "amd-integrated.nix"
-        "nvidia-prime.nix"
-        "power.nix"
+{ config, lib, pkgs, vars, com, cur, ... }: {
+    imports = lib.get [
+        (com + /sys/hardware/amd-integrated.nix)
+        (com + /sys/hardware/nvidia-prime.nix)
+        (com + /sys/hardware/power.nix)
     ];
-    system.stateVersion = "26.05";
+    system.stateVersion = vars.stateVersion;
     # Motherboard drivers
     boot.kernelModules = [ "hp_wmi" "wmi_bmof" ];
 }

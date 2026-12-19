@@ -1,9 +1,11 @@
-{ config, lib, com, pkgs, vars, self, ... }: {
-    imports = [
-        com.options.ALL
-        com.TOP_LEVEL
-        ( lib.importTopLevel ./hardware )
-        ( lib.importTopLevel ./. )
+{ config, lib, pkgs, vars, com, cur, ... }: {
+    imports = lib.get [
+        (com + /sys/options/...)
+        (com + /sys)
+        (com + /sys/nixos)
+        (com + /sys/config)
+        ./hardware
+        ./.
     ];
     
     users = {
@@ -25,5 +27,6 @@
     time.timeZone = vars.timeZone;
     
     i18n.defaultLocale = "en_US.UTF-8"; # Programs language
-}
 
+    nh.keep = 3; # a laptop: small disk, rollbacks are rare
+}
